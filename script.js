@@ -8,8 +8,8 @@ const mangaList = [
     author: "Yoru Sumino,",
     genre: ["Drama", "Romance", "Supernatural", "slice of life"],
     status: "ongoing",
-    image: "https://placehold.co/400x550/21152e/ffffff?text=Solo+Leveling",
-    description: "A weak hunter receives a mysterious opportunity to become stronger.",
+    image: "https://placehold.co/400x550/21152e/ffffff?text=i+have+a+secret",
+    description: "Five high school classmates hold secrets close to their hearts—hidden talents, unspoken feelings, and buried pain. As they collide with each other on the path to growing up, they might jostle some of those secrets free. From Yoru Sumino, acclaimed author of I Want to Eat Your Pancreas and I Had That Same Dream Again comes a gentle, intriguing tale about love, life, and the things we leave unsaid. Source: Seven Seas Entertainment",
     chapters: "2 Chapters",
 chapterUrl: "https://drive.google.com/drive/folders/1YSp42S0muSAlL0XiCsdBibNn8FF3yh8c"
   },
