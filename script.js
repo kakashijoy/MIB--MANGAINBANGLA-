@@ -72,7 +72,8 @@ const modalChapters = document.getElementById("modal-chapters");
 
 const closeModalButton = document.getElementById("close-modal");
 const readButton = document.getElementById("read-button");
-const readerMessage = document.getElementById("reader-message");
+const chapterFrame = document.getElementById("chapter-frame");
+let currentManga = null;
 
 // Footer year
 
