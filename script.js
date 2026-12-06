@@ -72,6 +72,7 @@ const modalChapters = document.getElementById("modal-chapters");
 
 const closeModalButton = document.getElementById("close-modal");
 const readButton = document.getElementById("read-button");
+const readerMessage = document.getElementById("reader-message");
 const chapterFrame = document.getElementById("chapter-frame");
 let currentManga = null;
 
@@ -146,7 +147,9 @@ function openMangaDetails(id) {
   const manga = mangaList.find(item => item.id === Number(id));
 
   if (!manga) return;
-
+currentManga = manga;
+chapterFrame.hidden = true;
+chapterFrame.src = "";
   modalCover.style.backgroundImage =
     `url("${manga.image}")`;
 
@@ -192,12 +195,16 @@ document.addEventListener("keydown", event => {
 // Chapter button
 
 readButton.addEventListener("click", () => {
-  readerMessage.textContent =
-    "Chapter reader is coming soon. Manga chapters need to be added first.";
+  if (!currentManga || !currentManga.chapterUrl) {
+    readerMessage.textContent = "Chapter not available yet.";
+    readerMessage.hidden = false;
+    return;
+  }
 
-  readerMessage.hidden = false;
+  readerMessage.hidden = true;
+  chapterFrame.src = currentManga.chapterUrl;
+  chapterFrame.hidden = false;
 });
-
 // Initial display
 
 displayManga(mangaList);
