@@ -1,5 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap');
 :root {
   --bg: #090910;
   --panel: #12121d;
@@ -25,7 +24,7 @@ html {
 body {
   background: var(--bg);
   color: var(--white);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
   line-height: 1.6;
 }
 
