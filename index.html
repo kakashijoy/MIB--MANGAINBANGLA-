@@ -1,49 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101014">
-<title>MIB — Manga in Bangla</title>
-<style>
-:root{--bg:#101014;--panel:#191920;--panel2:#22222b;--text:#f5f5f7;--muted:#a5a5b2;--accent:#f04452;--line:#30303a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-header{position:sticky;top:0;z-index:10;background:#101014ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.nav{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:18px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:white;min-width:180px}
-.brand img{width:54px;height:54px;object-fit:contain;border-radius:8px;background:#fff}
-.brand strong{font-size:19px;letter-spacing:.5px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}
-nav{display:flex;gap:18px;margin-left:auto}nav a{color:#d7d7df;text-decoration:none;font-size:14px}nav a:hover{color:var(--accent)}
-.search{width:230px;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:white;outline:none}
-.search:focus{border-color:var(--accent)}
-main{max-width:1180px;margin:auto;padding:28px 20px 60px}
-.hero{min-height:260px;border:1px solid #37313a;border-radius:18px;padding:36px;display:flex;align-items:center;overflow:hidden;position:relative;background:radial-gradient(circle at 85% 30%,#69202d 0,#30202a 25%,#191920 60%,#15151b 100%)}
-.hero:after{content:"MIB";position:absolute;right:5%;font-size:clamp(100px,20vw,230px);font-weight:900;color:#ffffff0b;transform:rotate(-8deg);pointer-events:none}
-.hero-content{position:relative;z-index:1;max-width:600px}.eyebrow{color:#ff8790;text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:bold}
-h1{font-size:clamp(32px,5vw,54px);line-height:1.05;margin:12px 0}.hero p{color:#d0cbd1;line-height:1.6;max-width:510px}
-.primary{display:inline-block;background:var(--accent);color:white;text-decoration:none;border:0;border-radius:8px;padding:12px 18px;font-weight:bold;cursor:pointer;margin-top:8px}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:34px 0 16px}.section-head h2{font-size:22px;margin:0}.section-head span{color:var(--muted);font-size:13px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filter{background:var(--panel);color:#ddd;border:1px solid var(--line);border-radius:20px;padding:8px 14px;cursor:pointer}.filter.active,.filter:hover{background:var(--accent);border-color:var(--accent);color:white}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#6c3941}
-.cover{height:220px;display:flex;align-items:end;padding:14px;position:relative;overflow:hidden;background:linear-gradient(145deg,#75333b,#211b2d 65%,#111)}
-.cover:before{content:"";position:absolute;width:180px;height:180px;border:2px solid #ffffff38;border-radius:50%;top:-60px;right:-50px;box-shadow:0 0 0 18px #ffffff0b,0 0 0 38px #ffffff08}
-.cover b{font-size:24px;line-height:1.05;text-shadow:0 2px 8px #000;position:relative;z-index:1}
-.card:nth-child(3n+2) .cover{background:linear-gradient(145deg,#285c67,#22233c 65%,#111)}
-.card:nth-child(3n) .cover{background:linear-gradient(145deg,#72562a,#392334 65%,#111)}
-.card:nth-child(4n) .cover{background:linear-gradient(145deg,#435b37,#27263c 65%,#111)}
-.info{padding:12px}.info h3{font-size:15px;margin:0 0 7px}.meta{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:5px}.tag{color:#ff929a}
-.empty{display:none;color:var(--muted);padding:25px;text-align:center;background:var(--panel);border-radius:10px}
-footer{border-top:1px solid var(--line);padding:25px 20px;text-align:center;color:var(--muted);font-size:13px}
-.modal{display:none;position:fixed;inset:0;background:#000c;z-index:30;padding:20px;overflow:auto;align-items:center;justify-content:center}.modal.show{display:flex}
-.dialog{background:var(--panel);border:1px solid var(--line);border-radius:15px;width:min(600px,100%);padding:24px;position:relative}
-.close{position:absolute;right:15px;top:12px;background:transparent;border:0;color:white;font-size:25px;cursor:pointer}
-.dialog h2{margin:4px 35px 8px 0}.dialog p{color:var(--muted);line-height:1.5}.chapter-list{display:grid;gap:8px;margin-top:18px}.chapter{display:flex;justify-content:space-between;align-items:center;background:var(--panel2);padding:13px;border-radius:8px;color:white;text-decoration:none}.chapter:hover{background:#39303a}
-.reader{display:none;position:fixed;inset:0;background:#09090c;z-index:40;overflow:auto;text-align:center;padding:20px}.reader.show{display:block}.reader button{background:var(--accent);color:white;border:0;border-radius:7px;padding:10px 15px;cursor:pointer}.reader p{color:var(--muted)}.reader-page{max-width:760px;margin:20px auto;padding:80px 20px;background:#f1eee8;color:#222;min-height:65vh;display:grid;place-items:center;font-size:22px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.search{width:180px}}
-@media(max-width:620px){.nav{flex-wrap:wrap;padding:10px 14px}.brand{min-width:0}.brand img{width:44px;height:44px}nav{order:3;width:100%;margin:0;justify-content:space-around}.search{margin-left:auto;width:min(45%,190px)}main{padding:18px 14px 45px}.hero{padding:25px 20px;min-height:250px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cover{height:190px}.section-head h2{font-size:19px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MIB — Manga in Bangla. Discover and read manga in Bangla.">
+  <title>MIB — Manga in Bangla</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="nav">
-<a class="brand" href="#"><img src="data:image/webp;base64,UklGRrSJAABXRUJQVlA4WAoAAAAgAAAA/wUA/wUASUNDUBgCAAAAAAIYAAAAAAQwAABtbnRyUkdCIFhZWiAAAAAAAAAAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAAHRyWFlaAAABZAAAABRnWFlaAAABeAAAABRiWFlaAAABjAAAABRyVFJDAAABoAAAAChnVFJDAAABoAAAAChiVFJDAAABoAAAACh3dHB0AAAByAAAABRjcHJ0AAAB3AAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAFgAAAAcAHMAUgBHAEIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFhZWiAAAAAAAABvogAAOPUAAAOQWFlaIAAAAAAAAGKZAAC3hQAAGNpYWVogAAAAAAAAJKAAAA+EAAC2z3BhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABYWVogAAAAAAAA9tYAAQAAAADTLW1sdWMAAAAAAAAAAQAAAAxlblVTAAAAIAAAABwARwBvAG8AZwBsAGUAIABJAG4AYwAuACAAMgAwADEANlZQOCB2hwAAMO8DnQEqAAYABj5tNppJJCMloSEx6RCwDYlpbvw5bIWeMgZw9P8UAT+0qk8sf4j+9+u34v+gf27+3f4n/sf2T94vQv89/cP7J/i/+5/duWx2X/5/Qf+O/bz9z/av9D/6/in/Kf9r/FeMPx5/4/8P7Av45/NP9Z/dv3W/w3q4/0P27+N1cT/j+oL3L/2n93/yv7dfCR8T/2P8L6qfvH94/4f+Q+AL+3f1H/Z/3rzyPFB+9/7X2A/5J/Zv/F/iv9p7jH/1/qv+F62vqL/6/6j4HP57/e//J/kPbQ///uz/d3//+8V+8IdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdDTPhpaXdClaE7fHz0GGQoiiN11Y3pPTgB3sCGsdzd1hYzvaPDk5xdq2c2pBsnp9rVTMkpQ5BypaOoWQkHEu8Yg+u0UM9RdZ2OpOQUOIx3J0nUUKU6GGnHKQi958M13F2rt9rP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
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="MIB home">
+      <img src="assets/mib-logo.png" alt="MIB logo" onerror="this.style.display='none'">
+      <span><strong>MIB</strong><small>MANGA IN BANGLA</small></span>
+    </a>
+    <nav><a href="#home">Home</a><a href="#library">Library</a><a href="#about">About</a></nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR BANGLA MANGA CORNER</p>
+        <h1>Stories worth<br><span>getting lost in.</span></h1>
+        <p>Discover manga, explore new worlds, and enjoy your favourite stories.</p>
+        <a class="primary-btn" href="#library">Explore library</a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="hero-circle">漫</div><span class="vertical-text">MANGA IN BANGLA</span></div>
+    </section>
+
+    <section class="library-section" id="library">
+      <div class="section-heading">
+        <div><p class="eyebrow">FIND YOUR NEXT READ</p><h2>Manga Library</h2></div>
+        <span class="library-count" id="result-count">0 titles</span>
+      </div>
+      <div class="toolbar">
+        <input id="search-input" type="search" placeholder="Search manga..." aria-label="Search manga">
+        <select id="genre-filter" aria-label="Filter by genre">
+          <option value="all">All genres</option>
+          <option value="Action">Action</option>
+          <option value="Adventure">Adventure</option>
+          <option value="Fantasy">Fantasy</option>
+          <option value="Drama">Drama</option>
+          <option value="Romance">Romance</option>
+        </select>
+      </div>
+      <div class="manga-grid" id="manga-grid"></div>
+      <p class="empty-state" id="empty-state" hidden>No manga found. Try another search.</p>
+    </section>
+
+    <section class="about-section" id="about">
+      <p class="eyebrow">ABOUT MIB</p>
+      <h2>Manga in Bangla.</h2>
+      <p>MIB is a manga-reading website concept. Add your own manga titles, cover images, descriptions, and chapter links in <code>script.js</code>.</p>
+    </section>
+  </main>
+
+  <footer><span>© <span id="year"></span> MIB — Manga in Bangla</span><span>Made for manga readers.</span></footer>
+
+  <div class="modal" id="manga-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="close-btn" id="close-modal" aria-label="Close">×</button>
+      <div class="modal-cover" id="modal-cover"></div>
+      <div class="modal-info">
+        <p class="eyebrow" id="modal-genre"></p>
+        <h2 id="modal-title"></h2>
+        <p id="modal-description"></p>
+        <p class="chapter-note" id="modal-chapters"></p>
+        <button class="primary-btn" id="read-button">Read first chapter</button>
+        <p class="reader-message" id="reader-message" hidden></p>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
