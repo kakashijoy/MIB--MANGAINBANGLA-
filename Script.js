@@ -1,4 +1,6 @@
 
+// MIB — Manga in Bangla
+
 const mangaList = [
   {
     id: 1,
@@ -6,35 +8,39 @@ const mangaList = [
     author: "Chugong",
     genre: ["Action", "Fantasy"],
     status: "Completed",
-    image: "https://placehold.co/300x420/171717/ffffff?text=Solo+Leveling",
-    description: "A weak hunter gets a mysterious chance to grow stronger and change his destiny."
+    image: "https://placehold.co/400x550/21152e/ffffff?text=Solo+Leveling",
+    description: "A weak hunter receives a mysterious opportunity to become stronger.",
+    chapters: "179 Chapters"
   },
   {
     id: 2,
     title: "One Piece",
     author: "Eiichiro Oda",
-    genre: ["Adventure", "Fantasy"],
+    genre: ["Adventure", "Action"],
     status: "Ongoing",
-    image: "https://placehold.co/300x420/171717/ffffff?text=One+Piece",
-    description: "Follow Monkey D. Luffy and his crew on their adventure to find the legendary treasure."
+    image: "https://placehold.co/400x550/21152e/ffffff?text=One+Piece",
+    description: "Join Luffy and his crew on an unforgettable adventure.",
+    chapters: "Ongoing"
   },
   {
     id: 3,
     title: "Jujutsu Kaisen",
     author: "Gege Akutami",
-    genre: ["Action", "Supernatural"],
+    genre: ["Action", "Fantasy"],
     status: "Completed",
-    image: "https://placehold.co/300x420/171717/ffffff?text=Jujutsu+Kaisen",
-    description: "A student enters the world of curses and supernatural battles."
+    image: "https://placehold.co/400x550/21152e/ffffff?text=Jujutsu+Kaisen",
+    description: "A student enters a dangerous world of curses and sorcerers.",
+    chapters: "271 Chapters"
   },
   {
     id: 4,
     title: "Blue Lock",
     author: "Muneyuki Kaneshiro",
-    genre: ["Sports", "Drama"],
+    genre: ["Drama", "Sports"],
     status: "Ongoing",
-    image: "https://placehold.co/300x420/171717/ffffff?text=Blue+Lock",
-    description: "Young football players compete to become Japan's greatest striker."
+    image: "https://placehold.co/400x550/21152e/ffffff?text=Blue+Lock",
+    description: "Young football players compete to become the world's greatest striker.",
+    chapters: "Ongoing"
   },
   {
     id: 5,
@@ -42,63 +48,86 @@ const mangaList = [
     author: "Saka Mikami",
     genre: ["Romance", "Drama"],
     status: "Ongoing",
-    image: "https://placehold.co/300x420/171717/ffffff?text=Fragrant+Flower",
-    description: "A gentle story about two students from very different schools."
+    image: "https://placehold.co/400x550/21152e/ffffff?text=Fragrant+Flower",
+    description: "A heartwarming story about two students from different schools.",
+    chapters: "Ongoing"
   }
 ];
 
-const mangaContainer = document.getElementById("manga-container");
+// HTML elements
+
+const mangaGrid = document.getElementById("manga-grid");
 const searchInput = document.getElementById("search-input");
-const genreButtons = document.querySelectorAll("[data-genre]");
+const genreFilter = document.getElementById("genre-filter");
+const resultCount = document.getElementById("result-count");
+const emptyState = document.getElementById("empty-state");
 
-let selectedGenre = "All";
+const modal = document.getElementById("manga-modal");
+const modalCover = document.getElementById("modal-cover");
+const modalTitle = document.getElementById("modal-title");
+const modalGenre = document.getElementById("modal-genre");
+const modalDescription = document.getElementById("modal-description");
+const modalChapters = document.getElementById("modal-chapters");
 
-function displayManga(manga) {
-  if (!mangaContainer) return;
+const closeModalButton = document.getElementById("close-modal");
+const readButton = document.getElementById("read-button");
+const readerMessage = document.getElementById("reader-message");
 
-  mangaContainer.innerHTML = "";
+// Footer year
 
-  if (manga.length === 0) {
-    mangaContainer.innerHTML =
-      '<p class="empty-message">No manga found.</p>';
-    return;
-  }
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 
-  manga.forEach(item => {
+// Display manga cards
+
+function displayManga(list) {
+  mangaGrid.innerHTML = "";
+
+  resultCount.textContent =
+    `${list.length} ${list.length === 1 ? "title" : "titles"}`;
+
+  emptyState.hidden = list.length !== 0;
+
+  list.forEach(manga => {
     const card = document.createElement("article");
+
     card.className = "manga-card";
 
     card.innerHTML = `
-      <img src="${item.image}" alt="${item.title} cover" loading="lazy">
+      <img
+        src="${manga.image}"
+        alt="${manga.title} cover"
+        loading="lazy"
+      >
+
       <div class="manga-info">
-        <h3>${item.title}</h3>
-        <p>${item.author}</p>
-        <span class="manga-status">${item.status}</span>
-        <button class="details-btn" data-id="${item.id}">
-          Details
+        <h3>${manga.title}</h3>
+        <p>${manga.author}</p>
+        <span class="manga-status">${manga.status}</span>
+        <button class="details-btn" data-id="${manga.id}">
+          View Details
         </button>
       </div>
     `;
 
-    mangaContainer.appendChild(card);
+    mangaGrid.appendChild(card);
   });
 }
 
-function filterManga() {
-  const searchTerm = searchInput
-    ? searchInput.value.toLowerCase().trim()
-    : "";
+// Search and genre filtering
 
-  const filtered = mangaList.filter(item => {
+function filterManga() {
+  const search = searchInput.value.toLowerCase().trim();
+  const selectedGenre = genreFilter.value;
+
+  const filtered = mangaList.filter(manga => {
     const matchesSearch =
-      item.title.toLowerCase().includes(searchTerm) ||
-      item.author.toLowerCase().includes(searchTerm);
+      manga.title.toLowerCase().includes(search) ||
+      manga.author.toLowerCase().includes(search);
 
     const matchesGenre =
-      selectedGenre === "All" ||
-      item.genre.some(
-        genre => genre.toLowerCase() === selectedGenre.toLowerCase()
-      );
+      selectedGenre === "all" ||
+      manga.genre.includes(selectedGenre);
 
     return matchesSearch && matchesGenre;
   });
@@ -106,82 +135,67 @@ function filterManga() {
   displayManga(filtered);
 }
 
-function showMangaDetails(id) {
+searchInput.addEventListener("input", filterManga);
+genreFilter.addEventListener("change", filterManga);
+
+// Open manga details
+
+function openMangaDetails(id) {
   const manga = mangaList.find(item => item.id === Number(id));
+
   if (!manga) return;
 
-  const modal = document.getElementById("manga-modal");
-  const modalContent = document.getElementById("modal-content");
+  modalCover.style.backgroundImage =
+    `url("${manga.image}")`;
 
-  if (!modal || !modalContent) {
-    alert(
-      `${manga.title}\n\nAuthor: ${manga.author}\nStatus: ${manga.status}\n\n${manga.description}`
-    );
-    return;
+  modalTitle.textContent = manga.title;
+  modalGenre.textContent = manga.genre.join(" • ");
+  modalDescription.textContent = manga.description;
+  modalChapters.textContent = manga.chapters;
+
+  readerMessage.hidden = true;
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+}
+
+// Manga card button click
+
+mangaGrid.addEventListener("click", event => {
+  const button = event.target.closest(".details-btn");
+
+  if (button) {
+    openMangaDetails(button.dataset.id);
   }
+});
 
-  modalContent.innerHTML = `
-    <img src="${manga.image}" alt="${manga.title} cover">
-    <h2>${manga.title}</h2>
-    <p><strong>Author:</strong> ${manga.author}</p>
-    <p><strong>Status:</strong> ${manga.status}</p>
-    <p><strong>Genres:</strong> ${manga.genre.join(", ")}</p>
-    <p>${manga.description}</p>
-    <button id="read-manga-btn">Read Manga</button>
-  `;
+// Close modal
 
-  modal.classList.add("active");
+function closeModal() {
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+}
 
-  const readButton = document.getElementById("read-manga-btn");
+closeModalButton.addEventListener("click", closeModal);
 
-  if (readButton) {
-    readButton.addEventListener("click", () => {
-      alert("Chapter links will be added when you upload your manga chapters.");
-    });
+document.querySelectorAll("[data-close]").forEach(element => {
+  element.addEventListener("click", closeModal);
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeModal();
   }
-}
+});
 
-if (searchInput) {
-  searchInput.addEventListener("input", filterManga);
-}
+// Chapter button
 
-genreButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    selectedGenre = button.dataset.genre || "All";
+readButton.addEventListener("click", () => {
+  readerMessage.textContent =
+    "Chapter reader is coming soon. Manga chapters need to be added first.";
 
-    genreButtons.forEach(btn => btn.classList.remove("active"));
-    button.classList.add("active");
+  readerMessage.hidden = false;
+});
 
-    filterManga();
-  });
-}
-
-if (mangaContainer) {
-  mangaContainer.addEventListener("click", event => {
-    const button = event.target.closest(".details-btn");
-
-    if (button) {
-      showMangaDetails(button.dataset.id);
-    }
-  });
-}
-
-const closeModal = document.getElementById("close-modal");
-const modal = document.getElementById("manga-modal");
-
-if (closeModal && modal) {
-  closeModal.addEventListener("click", () => {
-    modal.classList.remove("active");
-  });
-}
-
-if (modal) {
-  modal.addEventListener("click", event => {
-    if (event.target === modal) {
-      modal.classList.remove("active");
-    }
-  });
-}
+// Initial display
 
 displayManga(mangaList);
-                                     
