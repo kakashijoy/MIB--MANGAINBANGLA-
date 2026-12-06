@@ -4,13 +4,14 @@
 const mangaList = [
   {
     id: 1,
-    title: "Solo Leveling",
-    author: "Chugong",
-    genre: ["Action", "Fantasy"],
-    status: "Completed",
+    title: "I have a secret",
+    author: "Yoru Sumino,",
+    genre: ["Drama", "Romance", "Supernatural", "slice of life"],
+    status: "ongoing",
     image: "https://placehold.co/400x550/21152e/ffffff?text=Solo+Leveling",
     description: "A weak hunter receives a mysterious opportunity to become stronger.",
-    chapters: "179 Chapters"
+    chapters: "2 Chapters",
+chapterUrl: "https://drive.google.com/drive/folders/1YSp42S0muSAlL0XiCsdBibNn8FF3yh8c"
   },
   {
     id: 2,
